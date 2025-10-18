@@ -1,0 +1,632 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-green: #2d7a3e;
+  --secondary-green: #4a9d5f;
+  --light-green: #e8f5e9;
+  --dark-green: #1b5e2f;
+  --earth-brown: #8b6f47;
+  --light-brown: #f5f1ed;
+  --text-dark: #2c3e2c;
+  --text-light: #6b7c6b;
+  --white: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--light-brown);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Login Page Styles */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(rgba(29, 78, 41, 0.7), rgba(29, 78, 41, 0.7)),
+    url("/placeholder.svg?height=1080&width=1920") center / cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 450px;
+}
+
+.login-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.logo img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+}
+
+.login-card h1 {
+  color: var(--primary-green);
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+.login-form {
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-green);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-green);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--dark-green);
+  transform: translateY(-2px);
+}
+
+.login-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.login-footer p {
+  color: var(--text-light);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Navbar Styles */
+.navbar {
+  background: var(--white);
+  box-shadow: 0 2px 10px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+.nav-brand img {
+  width: 40px;
+  height: 40px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: color 0.3s;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--primary-green);
+  background: var(--light-green);
+}
+
+.nav-menu a.logout {
+  color: #d32f2f;
+}
+
+.nav-menu a.logout:hover {
+  background: #ffebee;
+}
+
+.language-selector {
+  padding: 8px 12px;
+  border: 2px solid var(--primary-green);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--primary-green);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.language-selector:hover {
+  background: var(--light-green);
+}
+
+/* Main Content */
+.main-content {
+  min-height: calc(100vh - 140px);
+  padding: 40px 0;
+}
+
+.main-content h1 {
+  color: var(--primary-green);
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--text-light);
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+
+/* Sensor Dashboard */
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.sensor-card {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sensor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+.sensor-icon img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.sensor-card h3 {
+  color: var(--text-dark);
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.sensor-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 10px;
+}
+
+.sensor-status {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sensor-status.optimal {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.sensor-status.good {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+/* Crops Page */
+.crops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.crop-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.crop-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+.crop-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.crop-content {
+  padding: 24px;
+}
+
+.crop-content h3 {
+  color: var(--primary-green);
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.crop-details p {
+  margin-bottom: 10px;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.crop-details strong {
+  color: var(--dark-green);
+}
+
+/* Fertilizers Page */
+.fertilizer-section,
+.pesticide-section {
+  margin-bottom: 50px;
+}
+
+.fertilizer-section h2,
+.pesticide-section h2 {
+  color: var(--primary-green);
+  font-size: 28px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--light-green);
+}
+
+.fertilizer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.fertilizer-card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.fertilizer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+.fertilizer-card.pesticide {
+  border-left: 4px solid #ff9800;
+}
+
+.fertilizer-icon img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 15px;
+}
+
+.fertilizer-card h3 {
+  color: var(--primary-green);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.nutrient {
+  color: var(--earth-brown);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: var(--text-light);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.dosage {
+  color: var(--text-dark);
+  font-weight: 600;
+  background: var(--light-green);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Marketplace Page */
+.market-section,
+.mandi-section,
+.schemes-section {
+  margin-bottom: 50px;
+}
+
+.market-section h2,
+.mandi-section h2,
+.schemes-section h2 {
+  color: var(--primary-green);
+  font-size: 28px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--light-green);
+}
+
+.table-container {
+  overflow-x: auto;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.market-table thead {
+  background: var(--primary-green);
+  color: var(--white);
+}
+
+.market-table th,
+.market-table td {
+  padding: 16px;
+  text-align: left;
+}
+
+.market-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 0.3s;
+}
+
+.market-table tbody tr:hover {
+  background: var(--light-green);
+}
+
+.trend-up {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.trend-down {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.trend-stable {
+  color: #757575;
+  font-weight: 600;
+}
+
+.mandi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.mandi-card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
+  border-left: 4px solid var(--secondary-green);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.mandi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+.mandi-card h3 {
+  color: var(--primary-green);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.mandi-card p {
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.scheme-card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.scheme-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow-hover);
+}
+
+.scheme-icon img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.scheme-card h3 {
+  color: var(--primary-green);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.scheme-card p {
+  color: var(--text-light);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.scheme-link {
+  color: var(--primary-green);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.scheme-link:hover {
+  color: var(--dark-green);
+}
+
+/* Footer */
+.footer {
+  background: var(--primary-green);
+  color: var(--white);
+  padding: 30px 0;
+  margin-top: 60px;
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: var(--white);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.footer-links a:hover {
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-menu {
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .main-content h1 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .sensor-grid,
+  .crops-grid,
+  .fertilizer-grid,
+  .mandi-grid,
+  .schemes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .login-card {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-brand {
+    font-size: 16px;
+  }
+
+  .nav-menu {
+    font-size: 14px;
+  }
+
+  .main-content h1 {
+    font-size: 24px;
+  }
+
+  .sensor-value {
+    font-size: 28px;
+  }
+}

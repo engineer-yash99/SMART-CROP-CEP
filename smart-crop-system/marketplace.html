@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - Smart Crop Advisory System</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fff8;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(to right, #2e7d32, #388e3c);
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .nav-brand span {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-selector {
+            padding: 0.4rem;
+            border-radius: 4px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .logout {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        section h2 {
+            color: #2e7d32;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Market table */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .market-table thead {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .market-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .market-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .market-table tbody tr:hover {
+            background: #f8fff8;
+        }
+
+        .trend-up {
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        .trend-down {
+            color: #f44336;
+            font-weight: 600;
+        }
+
+        .trend-stable {
+            color: #ff9800;
+            font-weight: 600;
+        }
+
+        /* Mandi grid */
+        .mandi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mandi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #2e7d32;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .mandi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .mandi-card h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .mandi-card p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mandi-card strong {
+            color: #2e7d32;
+            min-width: 100px;
+        }
+
+        /* Schemes grid */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .scheme-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scheme-icon img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .scheme-card h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .scheme-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .scheme-link {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .scheme-link:hover {
+            color: #1b5e20;
+        }
+                /* Scheme Filter */
+        .scheme-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #2e7d32;
+            background: white;
+            color: #2e7d32;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: #e8f5e9;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: #2e7d32;
+            color: white;
+        }
+
+        /* Scheme Details */
+        .scheme-details {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8fff8;
+            border-radius: 8px;
+            border-left: 3px solid #2e7d32;
+        }
+
+        .scheme-benefit {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .benefit-label {
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .benefit-value {
+            color: #666;
+        }
+
+        /* Scheme Actions */
+        .scheme-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .scheme-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .apply-btn {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        .details-btn {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #2e7d32;
+        }
+
+        .details-btn:hover {
+            background: #2e7d32;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Scheme Modal */
+        .scheme-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        /* Responsive for scheme actions */
+        @media (max-width: 576px) {
+            .scheme-filter {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .scheme-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .scheme-btn {
+                padding: 0.7rem 1rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: #2e7d32;
+            color: white;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .mandi-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .schemes-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #388e3c;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                gap: 0.5rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 0.8rem 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-brand span {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            section h2 {
+                font-size: 1.3rem;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .market-table {
+                min-width: 600px;
+            }
+
+            .mandi-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .market-table th,
+            .market-table td {
+                padding: 0.8rem 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .mandi-card {
+                padding: 1.2rem;
+            }
+
+            .mandi-card p {
+                flex-direction: column;
+            }
+
+            .mandi-card strong {
+                min-width: auto;
+                margin-bottom: 0.3rem;
+            }
+
+            .scheme-card {
+                padding: 1.2rem;
+            }
+
+            .scheme-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .scheme-icon img {
+                width: 30px;
+                height: 30px;
+            }
+
+            .nav-brand img {
+                height: 35px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-container {
+                padding: 0 0.5rem;
+            }
+
+            .nav-brand span {
+                font-size: 0.9rem;
+            }
+
+            .mandi-card,
+            .scheme-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="/smart-crop-system/Logo_Cep.jpg" alt="Logo">
+                <span data-translate="systemName">Smart Crop Advisory</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="dashboard.html" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="crops.html" data-translate="navCrops">Crops</a></li>
+                <li><a href="fertilizers.html" data-translate="navFertilizers">Fertilizers</a></li>
+                <li><a href="marketplace.html" class="active" data-translate="navMarketplace">Marketplace</a></li>
+                <li>
+                    <select id="languageSelector" class="language-selector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </li>
+                <li><a href="index.html" class="logout" data-translate="navLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 data-translate="marketTitle">Marketplace</h1>
+            <p class="subtitle" data-translate="marketSubtitle">Current market prices and government schemes</p>
+            
+            <section class="market-section">
+                <h2 data-translate="marketPricesHeading">Current Market Prices</h2>
+                <div class="table-container">
+                    <table class="market-table">
+                        <thead>
+                            <tr>
+                                <th data-translate="tableCrop">Crop</th>
+                                <th data-translate="tableVariety">Variety</th>
+                                <th data-translate="tablePrice">Price (₹/Quintal)</th>
+                                <th data-translate="tableTrend">Trend</th>
+                                <th data-translate="tableDate">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-translate="cropWheat">Wheat</td>
+                                <td data-translate="wheatVariety">Lokwan</td>
+                                <td>₹2,150</td>
+                                <td class="trend-up">↑ 2.5%</td>
+                                <td>03/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td data-translate="cropRice">Rice</td>
+                                <td data-translate="riceVariety">Basmati</td>
+                                <td>₹3,800</td>
+                                <td class="trend-up">↑ 1.8%</td>
+                                <td>03/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td data-translate="cropMaize">Maize</td>
+                                <td data-translate="maizeVariety">Yellow</td>
+                                <td>₹1,850</td>
+                                <td class="trend-down">↓ 0.5%</td>
+                                <td>03/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td data-translate="cropCotton">Cotton</td>
+                                <td data-translate="cottonVariety">Medium Staple</td>
+                                <td>₹6,500</td>
+                                <td class="trend-up">↑ 3.2%</td>
+                                <td>03/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td data-translate="cropSugarcane">Sugarcane</td>
+                                <td data-translate="sugarcaneVariety">Common</td>
+                                <td>₹350</td>
+                                <td class="trend-stable">→ 0.0%</td>
+                                <td>03/10/2025</td>
+                            </tr>
+                            <tr>
+                                <td data-translate="cropSoybean">Soybean</td>
+                                <td data-translate="soybeanVariety">Yellow</td>
+                                <td>₹4,200</td>
+                                <td class="trend-up">↑ 2.1%</td>
+                                <td>03/10/2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mandi-section">
+                <h2 data-translate="mandiHeading">Nearby Mandis</h2>
+                <div class="mandi-grid">
+                    <div class="mandi-card">
+                        <h3 data-translate="mandi1">Pune APMC</h3>
+                        <p><strong data-translate="mandiLocation">Location:</strong> <span data-translate="mandi1Location">Gultekdi, Pune</span></p>
+                        <p><strong data-translate="mandiDistance">Distance:</strong> 12 km</p>
+                        <p><strong data-translate="mandiTiming">Timing:</strong> <span data-translate="mandi1Timing">6:00 AM - 2:00 PM</span></p>
+                        <p><strong data-translate="mandiContact">Contact:</strong> +91 20 2426 5555</p>
+                    </div>
+
+                    <div class="mandi-card">
+                        <h3 data-translate="mandi2">Nashik Mandi</h3>
+                        <p><strong data-translate="mandiLocation">Location:</strong> <span data-translate="mandi2Location">Satpur, Nashik</span></p>
+                        <p><strong data-translate="mandiDistance">Distance:</strong> 45 km</p>
+                        <p><strong data-translate="mandiTiming">Timing:</strong> <span data-translate="mandi2Timing">5:30 AM - 1:30 PM</span></p>
+                        <p><strong data-translate="mandiContact">Contact:</strong> +91 253 2351 234</p>
+                    </div>
+
+                    <div class="mandi-card">
+                        <h3 data-translate="mandi3">Ahmednagar APMC</h3>
+                        <p><strong data-translate="mandiLocation">Location:</strong> <span data-translate="mandi3Location">Nagar Road, Ahmednagar</span></p>
+                        <p><strong data-translate="mandiDistance">Distance:</strong> 68 km</p>
+                        <p><strong data-translate="mandiTiming">Timing:</strong> <span data-translate="mandi3Timing">6:00 AM - 2:00 PM</span></p>
+                        <p><strong data-translate="mandiContact">Contact:</strong> +91 241 2323 456</p>
+                    </div>
+                </div>
+            </section>
+
+                        <section class="schemes-section">
+                <h2 data-translate="schemesHeading">Government Schemes</h2>
+                
+                <!-- Scheme Filter -->
+                <div class="scheme-filter">
+                    <button class="filter-btn active" data-filter="all">All Schemes</button>
+                    <button class="filter-btn" data-filter="financial">Financial Support</button>
+                    <button class="filter-btn" data-filter="insurance">Insurance</button>
+                    <button class="filter-btn" data-filter="soil">Soil Health</button>
+                </div>
+
+                <div class="schemes-grid">
+                    <div class="scheme-card" data-category="financial">
+                        <div class="scheme-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="PM-KISAN">
+                        </div>
+                        <h3 data-translate="scheme1">PM-KISAN</h3>
+                        <p data-translate="scheme1Desc">Direct income support of ₹6,000 per year to all farmer families in three equal installments.</p>
+                        <div class="scheme-details">
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Eligibility:</span>
+                                <span class="benefit-value">All farmer families</span>
+                            </div>
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Amount:</span>
+                                <span class="benefit-value">₹6,000/year</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="scheme-btn apply-btn" data-scheme="pm-kisan">Apply Now</button>
+                            <button class="scheme-btn details-btn" data-scheme="pm-kisan">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card" data-category="insurance">
+                        <div class="scheme-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="PMFBY">
+                        </div>
+                        <h3 data-translate="scheme2">PMFBY</h3>
+                        <p data-translate="scheme2Desc">Crop insurance scheme providing financial support to farmers in case of crop failure due to natural calamities.</p>
+                        <div class="scheme-details">
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Premium:</span>
+                                <span class="benefit-value">1.5-2% of sum insured</span>
+                            </div>
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Coverage:</span>
+                                <span class="benefit-value">All crops</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="scheme-btn apply-btn" data-scheme="pmfby">Apply Now</button>
+                            <button class="scheme-btn details-btn" data-scheme="pmfby">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card" data-category="soil">
+                        <div class="scheme-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Soil Health">
+                        </div>
+                        <h3 data-translate="scheme3">Soil Health Card</h3>
+                        <p data-translate="scheme3Desc">Free soil testing and recommendations for appropriate dosage of nutrients for improving soil health and fertility.</p>
+                        <div class="scheme-details">
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Cost:</span>
+                                <span class="benefit-value">Free</span>
+                            </div>
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Validity:</span>
+                                <span class="benefit-value">3 years</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="scheme-btn apply-btn" data-scheme="soil-health">Apply Now</button>
+                            <button class="scheme-btn details-btn" data-scheme="soil-health">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="scheme-card" data-category="financial">
+                        <div class="scheme-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="KCC">
+                        </div>
+                        <h3 data-translate="scheme4">Kisan Credit Card</h3>
+                        <p data-translate="scheme4Desc">Provides adequate and timely credit support to farmers for their cultivation and other needs at concessional rates.</p>
+                        <div class="scheme-details">
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Interest:</span>
+                                <span class="benefit-value">4% per annum</span>
+                            </div>
+                            <div class="scheme-benefit">
+                                <span class="benefit-label">Limit:</span>
+                                <span class="benefit-value">Up to ₹3 lakhs</span>
+                            </div>
+                        </div>
+                        <div class="scheme-actions">
+                            <button class="scheme-btn apply-btn" data-scheme="kcc">Apply Now</button>
+                            <button class="scheme-btn details-btn" data-scheme="kcc">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    </footer>
+
+       <script src="translations.js"></script>
+    
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            
+            if (!navMenu.contains(event.target) && !mobileBtn.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Scheme Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const schemeCards = document.querySelectorAll('.scheme-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                schemeCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Scheme Application and Details
+        const applyButtons = document.querySelectorAll('.apply-btn');
+        const detailsButtons = document.querySelectorAll('.details-btn');
+
+        // Apply Now functionality
+        applyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const scheme = this.getAttribute('data-scheme');
+                const schemeName = this.closest('.scheme-card').querySelector('h3').textContent;
+                
+                // Show application confirmation
+                if (confirm(`Would you like to apply for ${schemeName}? We'll redirect you to the official application portal.`)) {
+                    // In a real application, this would redirect to the actual application page
+                    alert(`Redirecting to ${schemeName} application portal...`);
+                    // window.location.href = `apply-${scheme}.html`; // Uncomment for actual redirect
+                }
+            });
+        });
+
+        // View Details functionality
+        detailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const scheme = this.getAttribute('data-scheme');
+                const schemeCard = this.closest('.scheme-card');
+                const schemeName = schemeCard.querySelector('h3').textContent;
+                const schemeDesc = schemeCard.querySelector('p').textContent;
+                
+                // Create modal content
+                const modalContent = `
+                    <div class="modal-content">
+                        <button class="modal-close">&times;</button>
+                        <h3>${schemeName}</h3>
+                        <p>${schemeDesc}</p>
+                        <div class="scheme-details">
+                            <h4>Scheme Details</h4>
+                            ${getSchemeDetails(scheme)}
+                        </div>
+                        <div class="scheme-actions" style="margin-top: 1.5rem;">
+                            <button class="scheme-btn apply-btn" onclick="applyForScheme('${scheme}')">Apply Now</button>
+                            <button class="scheme-btn details-btn" onclick="closeModal()">Close</button>
+                        </div>
+                    </div>
+                `;
+                
+                showModal(modalContent);
+            });
+        });
+
+        // Modal functions
+        function showModal(content) {
+            let modal = document.getElementById('schemeModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'schemeModal';
+                modal.className = 'scheme-modal';
+                document.body.appendChild(modal);
+            }
+            
+            modal.innerHTML = content;
+            modal.style.display = 'flex';
+            
+            // Close modal when clicking close button
+            modal.querySelector('.modal-close').addEventListener('click', closeModal);
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('schemeModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function applyForScheme(scheme) {
+            const schemeName = document.querySelector(`[data-scheme="${scheme}"]`).closest('.scheme-card').querySelector('h3').textContent;
+            if (confirm(`Confirm application for ${schemeName}?`)) {
+                alert(`Application process started for ${schemeName}. You will be redirected to the official portal.`);
+                closeModal();
+                // window.location.href = `apply-${scheme}.html`; // Uncomment for actual redirect
+            }
+        }
+
+        // Scheme details content
+        function getSchemeDetails(scheme) {
+            const details = {
+                'pm-kisan': `
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Eligibility:</span>
+                        <span class="benefit-value">All landholding farmer families</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Financial Benefit:</span>
+                        <span class="benefit-value">₹6,000 per year in 3 installments</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Documents Required:</span>
+                        <span class="benefit-value">Aadhaar card, Land records, Bank account details</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Application Mode:</span>
+                        <span class="benefit-value">Online through PM-KISAN portal or CSC centers</span>
+                    </div>
+                `,
+                'pmfby': `
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Premium Rates:</span>
+                        <span class="benefit-value">1.5% for Rabi, 2% for Kharif crops</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Coverage:</span>
+                        <span class="benefit-value">All food & oilseed crops, annual commercial crops</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Risk Coverage:</span>
+                        <span class="benefit-value">Prevented sowing, mid-season adversity, post-harvest losses</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Application:</span>
+                        <span class="benefit-value">Through banks or Common Service Centers</span>
+                    </div>
+                `,
+                'soil-health': `
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Service:</span>
+                        <span class="benefit-value">Free soil testing</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Frequency:</span>
+                        <span class="benefit-value">Every 3 years</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Parameters Tested:</span>
+                        <span class="benefit-value">12 parameters including micro-nutrients</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Application:</span>
+                        <span class="benefit-value">Through agriculture department offices</span>
+                    </div>
+                `,
+                'kcc': `
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Interest Rate:</span>
+                        <span class="benefit-value">4% per annum</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Credit Limit:</span>
+                        <span class="benefit-value">Up to ₹3 lakhs based on land holding</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Repayment:</span>
+                        <span class="benefit-value">12 months with flexibility up to 5 years</span>
+                    </div>
+                    <div class="scheme-benefit">
+                        <span class="benefit-label">Application:</span>
+                        <span class="benefit-value">Through any commercial or cooperative bank</span>
+                    </div>
+                `
+            };
+            
+            return details[scheme] || '<p>Details not available.</p>';
+        }
+    </script>
+    </main> <!-- Closing main-content -->
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Smart Crop Advisory System. <span data-translate="allRights">All rights reserved.</span></p>
+        <div class="footer-links">
+            <a href="/smart-crop-system/help.html" data-translate="footerHelp">Help</a>
+            <a href="/smart-crop-system/contact.html" data-translate="footerContact">Contact</a>
+            <a href="/smart-crop-system/about.html" data-translate="footerAbout">About</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Your JavaScript code here
+</script>
+</body>
+</html>
+</body>
+</html>

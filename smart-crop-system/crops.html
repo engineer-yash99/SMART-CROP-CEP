@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crops - Smart Crop Advisory System</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fff8;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(to right, #2e7d32, #388e3c);
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .nav-brand span {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-selector {
+            padding: 0.4rem;
+            border-radius: 4px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .logout {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Search bar */
+        .search-container {
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        /* Horizontal crops grid */
+        .crops-horizontal {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .crop-row {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .crop-card-horizontal {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex: 1;
+            min-width: 300px;
+            max-width: 100%;
+        }
+
+        .crop-card-horizontal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .crop-image {
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .crop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-right: 3px solid #2e7d32;
+        }
+
+        .crop-content-horizontal {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .crop-content-horizontal h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e8f5e9;
+            padding-bottom: 0.5rem;
+        }
+
+        .crop-details-horizontal {
+            flex-grow: 1;
+        }
+
+        .crop-details-horizontal p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .crop-details-horizontal strong {
+            color: #2e7d32;
+            min-width: 120px;
+        }
+
+        .crop-details-horizontal span {
+            text-align: right;
+            flex-grow: 1;
+            margin-left: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2e7d32;
+            color: white;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .crop-card-horizontal {
+                min-width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #388e3c;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                gap: 0.5rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 0.8rem 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-brand span {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .crop-card-horizontal {
+                flex-direction: column;
+                min-width: 100%;
+            }
+
+            .crop-image {
+                width: 100%;
+                height: 180px;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .crop-content-horizontal {
+                padding: 1.2rem;
+            }
+
+            .crop-content-horizontal h3 {
+                font-size: 1.2rem;
+            }
+
+            .crop-details-horizontal p {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .crop-details-horizontal strong {
+                min-width: auto;
+                margin-bottom: 0.3rem;
+            }
+
+            .crop-details-horizontal span {
+                text-align: left;
+                margin-left: 0;
+            }
+
+            .nav-brand img {
+                height: 35px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-container {
+                padding: 0 0.5rem;
+            }
+
+            .nav-brand span {
+                font-size: 0.9rem;
+            }
+
+            .crop-content-horizontal {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="/smart-crop-system/Logo_Cep.jpg" alt="Logo">
+                <span data-translate="systemName">Smart Crop Advisory</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="dashboard.html" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="crops.html" class="active" data-translate="navCrops">Crops</a></li>
+                <li><a href="fertilizers.html" data-translate="navFertilizers">Fertilizers</a></li>
+                <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+                <li>
+                    <select id="languageSelector" class="language-selector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </li>
+                <li><a href="index.html" class="logout" data-translate="navLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 data-translate="cropsTitle">Crop Information</h1>
+            <p class="subtitle" data-translate="cropsSubtitle">Comprehensive guide to major crops and their requirements</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search crops...">
+            </div>
+            
+            <div class="crops-horizontal" id="cropsContainer">
+                <!-- Row 1 -->
+                <div class="crop-row">
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="/wheat2.jpg" alt="Wheat">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropWheat">Wheat</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="wheatSoil">Loamy, well-drained</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="wheatSeason">Rabi (Oct-Mar)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="wheatWater">Moderate (4-6 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="wheatYield">25-30 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="/rice2.jpg" alt="Rice">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropRice">Rice</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="riceSoil">Clayey, water-retentive</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="riceSeason">Kharif (Jun-Nov)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="riceWater">High (standing water)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="riceYield">35-40 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="crop-row">
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://www.afrimash.com/wp-content/uploads/2020/05/34153287620_31f50d3f08_k-1.jpg" alt="Maize">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropMaize">Maize</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="maizeSoil">Well-drained loamy</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="maizeSeason">Kharif & Rabi</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="maizeWater">Moderate (5-7 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="maizeYield">30-35 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://static.vecteezy.com/system/resources/previews/037/996/577/non_2x/ai-generated-cotton-flower-branch-on-nature-photo.jpg" alt="Cotton">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropCotton">Cotton</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="cottonSoil">Black cotton soil</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="cottonSeason">Kharif (Apr-Oct)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="cottonWater">Moderate (6-8 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="cottonYield">15-20 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="crop-row">
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://www.agrifarming.in/wp-content/uploads/2020/10/sugarcane-5388614_1920.jpg" alt="Sugarcane">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropSugarcane">Sugarcane</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="sugarcaneSoil">Deep, fertile loamy</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="sugarcaneSeason">Year-round (12-18 months)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="sugarcaneWater">High (15-20 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="sugarcaneYield">600-800 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://wallpaperaccess.com/full/9535509.png" alt="Soybean">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropSoybean">Soybean</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="soybeanSoil">Well-drained loamy</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="soybeanSeason">Kharif (Jun-Oct)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="soybeanWater">Moderate (3-4 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="soybeanYield">20-25 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 4 - New Crops -->
+                <div class="crop-row">
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.GuZa1Wd0WCOEBaBzTdUZ0AHaFP?pid=Api&P=0&h=180" alt="Groundnut">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropGroundnut">Groundnut</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="groundnutSoil">Sandy loam, well-drained</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="groundnutSeason">Kharif (Jun-Oct)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="groundnutWater">Low to moderate (3-4 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="groundnutYield">15-20 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://www.epicgardening.com/wp-content/uploads/2023/05/potato-growth-stages-1200x667.jpeg" alt="Potato">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropPotato">Potato</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="potatoSoil">Loamy, well-drained</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="potatoSeason">Rabi (Oct-Feb)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="potatoWater">Moderate (4-5 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="potatoYield">200-250 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 5 - New Crops -->
+                <div class="crop-row">
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://www.readygardens.com/wp-content/uploads/2018/01/barley.jpg" alt="Barley">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropBarley">Barley</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="barleySoil">Loamy to sandy loam</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="barleySeason">Rabi (Oct-Mar)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="barleyWater">Low (2-3 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="barleyYield">20-25 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://cdn.pixabay.com/photo/2018/09/08/18/26/chickpeas-3663027_1280.jpg" alt="Chickpea">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropChickpea">Chickpea</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="chickpeaSoil">Well-drained loamy</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="chickpeaSeason">Rabi (Oct-Mar)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="chickpeaWater">Low (1-2 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="chickpeaYield">15-20 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 6 - New Crops -->
+                <div class="crop-row">
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://www.garden.eco/wp-content/uploads/2018/01/growing-mustard-seed.jpg" alt="Mustard">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropMustard">Mustard</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="mustardSoil">Loamy to clay loam</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="mustardSeason">Rabi (Oct-Mar)</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="mustardWater">Low to moderate (2-3 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="mustardYield">10-15 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="crop-card-horizontal">
+                        <div class="crop-image">
+                            <img src="https://www.setaswall.com/wp-content/uploads/2017/04/Sunflowers-Sunflower-Yellow-Flower-Wallpaper-1920x1200.jpg" alt="Sunflower">
+                        </div>
+                        <div class="crop-content-horizontal">
+                            <h3 data-translate="cropSunflower">Sunflower</h3>
+                            <div class="crop-details-horizontal">
+                                <p><strong data-translate="soilType">Soil Type:</strong> <span data-translate="sunflowerSoil">Well-drained loamy</span></p>
+                                <p><strong data-translate="season">Season:</strong> <span data-translate="sunflowerSeason">Kharif & Rabi</span></p>
+                                <p><strong data-translate="waterNeeds">Water Needs:</strong> <span data-translate="sunflowerWater">Moderate (4-5 irrigations)</span></p>
+                                <p><strong data-translate="yield">Yield:</strong> <span data-translate="sunflowerYield">15-20 quintals/hectare</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Crop Advisory System. <span data-translate="allRights">All rights reserved.</span></p>
+            <div class="footer-links">
+                <a href="/smart-crop-system/help.html" data-translate="footerHelp">Help</a>
+                <a href="/smart-crop-system/contact.html" data-translate="footerContact">Contact</a>
+                <a href="/smart-crop-system/about.html" data-translate="footerAbout">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            
+            if (!navMenu.contains(event.target) && !mobileBtn.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Language selector functionality (placeholder)
+        document.getElementById('languageSelector').addEventListener('change', function() {
+            // This would typically trigger translation logic
+            console.log('Language changed to:', this.value);
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const cropCards = document.querySelectorAll('.crop-card-horizontal');
+            
+            cropCards.forEach(card => {
+                const cropName = card.querySelector('h3').textContent.toLowerCase();
+                if (cropName.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                    // Show the parent row if any card is visible
+                    card.closest('.crop-row').style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                    
+                    // Hide the row if all cards in it are hidden
+                    const row = card.closest('.crop-row');
+                    const visibleCards = Array.from(row.querySelectorAll('.crop-card-horizontal'))
+                        .filter(c => c.style.display !== 'none');
+                    
+                    if (visibleCards.length === 0) {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // Animation for crop cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cropCards = document.querySelectorAll('.crop-card-horizontal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Set initial state for animation
+            cropCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizers - Smart Crop Advisory System</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fff8;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(to right, #2e7d32, #388e3c);
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .nav-brand span {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-selector {
+            padding: 0.4rem;
+            border-radius: 4px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .logout {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        section h2 {
+            color: #2e7d32;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Fertilizer grid */
+        .fertilizer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .fertilizer-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #2e7d32;
+        }
+
+        .fertilizer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .fertilizer-card.pesticide {
+            border-left-color: #ff9800;
+        }
+
+        .fertilizer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .fertilizer-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .fertilizer-icon img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .fertilizer-card h3 {
+            color: #2e7d32;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .pesticide h3 {
+            color: #ff9800;
+        }
+
+        .nutrient {
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .description {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .dosage {
+            background: #f5f5f5;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-weight: 500;
+            color: #2e7d32;
+            margin-top: auto;
+        }
+
+        .pesticide .dosage {
+            color: #ff9800;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2e7d32;
+            color: white;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .fertilizer-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #388e3c;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                gap: 0.5rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 0.8rem 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-brand span {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            section h2 {
+                font-size: 1.3rem;
+            }
+
+            .fertilizer-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .fertilizer-card {
+                padding: 1.2rem;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .fertilizer-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+
+            .fertilizer-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .fertilizer-icon img {
+                width: 30px;
+                height: 30px;
+            }
+
+            .fertilizer-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .nav-brand img {
+                height: 35px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-container {
+                padding: 0 0.5rem;
+            }
+
+            .nav-brand span {
+                font-size: 0.9rem;
+            }
+
+            .fertilizer-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="/smart-crop-system/Logo_Cep.jpg" alt="Logo">
+                <span data-translate="systemName">Smart Crop Advisory</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="dashboard.html" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="crops.html" data-translate="navCrops">Crops</a></li>
+                <li><a href="fertilizers.html" class="active" data-translate="navFertilizers">Fertilizers</a></li>
+                <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+                <li>
+                    <select id="languageSelector" class="language-selector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </li>
+                <li><a href="index.html" class="logout" data-translate="navLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 data-translate="fertilizersTitle">Fertilizers & Pesticides</h1>
+            <p class="subtitle" data-translate="fertilizersSubtitle">Recommended products for optimal crop health</p>
+            
+            <section class="fertilizer-section">
+                <h2 data-translate="fertilizersHeading">Fertilizers</h2>
+                <div class="fertilizer-grid">
+                    <div class="fertilizer-card">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Urea">
+                            </div>
+                            <div>
+                                <h3 data-translate="fertUrea">Urea</h3>
+                                <p class="nutrient" data-translate="fertUreaNutrient">Nitrogen (46%)</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="fertUreaDesc">Promotes leaf growth and green color. Apply during vegetative stage.</p>
+                        <p class="dosage" data-translate="fertUreaDosage">Dosage: 100-150 kg/hectare</p>
+                    </div>
+
+                    <div class="fertilizer-card">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="DAP">
+                            </div>
+                            <div>
+                                <h3 data-translate="fertDAP">DAP</h3>
+                                <p class="nutrient" data-translate="fertDAPNutrient">Phosphorus (46%) + Nitrogen (18%)</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="fertDAPDesc">Enhances root development and flowering. Apply at sowing time.</p>
+                        <p class="dosage" data-translate="fertDAPDosage">Dosage: 80-120 kg/hectare</p>
+                    </div>
+
+                    <div class="fertilizer-card">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="MOP">
+                            </div>
+                            <div>
+                                <h3 data-translate="fertMOP">MOP (Muriate of Potash)</h3>
+                                <p class="nutrient" data-translate="fertMOPNutrient">Potassium (60%)</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="fertMOPDesc">Improves fruit quality and disease resistance. Apply during flowering.</p>
+                        <p class="dosage" data-translate="fertMOPDosage">Dosage: 60-100 kg/hectare</p>
+                    </div>
+
+                    <div class="fertilizer-card">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="NPK">
+                            </div>
+                            <div>
+                                <h3 data-translate="fertNPK">NPK Complex</h3>
+                                <p class="nutrient" data-translate="fertNPKNutrient">N:P:K (19:19:19)</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="fertNPKDesc">Balanced nutrition for all growth stages. All-purpose fertilizer.</p>
+                        <p class="dosage" data-translate="fertNPKDosage">Dosage: 100-150 kg/hectare</p>
+                    </div>
+
+                    <div class="fertilizer-card">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Compost">
+                            </div>
+                            <div>
+                                <h3 data-translate="fertCompost">Organic Compost</h3>
+                                <p class="nutrient" data-translate="fertCompostNutrient">Organic Matter</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="fertCompostDesc">Improves soil structure and microbial activity. Apply before sowing.</p>
+                        <p class="dosage" data-translate="fertCompostDosage">Dosage: 5-10 tons/hectare</p>
+                    </div>
+
+                    <div class="fertilizer-card">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Zinc">
+                            </div>
+                            <div>
+                                <h3 data-translate="fertZinc">Zinc Sulphate</h3>
+                                <p class="nutrient" data-translate="fertZincNutrient">Zinc (21%)</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="fertZincDesc">Prevents zinc deficiency. Essential for enzyme activation.</p>
+                        <p class="dosage" data-translate="fertZincDosage">Dosage: 25-50 kg/hectare</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pesticide-section">
+                <h2 data-translate="pesticidesHeading">Pesticides & Pest Control</h2>
+                <div class="fertilizer-grid">
+                    <div class="fertilizer-card pesticide">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Neem Oil">
+                            </div>
+                            <div>
+                                <h3 data-translate="pestNeem">Neem Oil</h3>
+                                <p class="nutrient" data-translate="pestNeemType">Organic Pesticide</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="pestNeemDesc">Controls aphids, whiteflies, and mites. Safe for beneficial insects.</p>
+                        <p class="dosage" data-translate="pestNeemDosage">Dosage: 3-5 ml/liter water</p>
+                    </div>
+
+                    <div class="fertilizer-card pesticide">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Chlorpyrifos">
+                            </div>
+                            <div>
+                                <h3 data-translate="pestChlor">Chlorpyrifos</h3>
+                                <p class="nutrient" data-translate="pestChlorType">Insecticide</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="pestChlorDesc">Effective against termites, beetles, and borers. Use with caution.</p>
+                        <p class="dosage" data-translate="pestChlorDosage">Dosage: 2-2.5 ml/liter water</p>
+                    </div>
+
+                    <div class="fertilizer-card pesticide">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Mancozeb">
+                            </div>
+                            <div>
+                                <h3 data-translate="pestManc">Mancozeb</h3>
+                                <p class="nutrient" data-translate="pestMancType">Fungicide</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="pestMancDesc">Controls fungal diseases like blight and rust. Preventive application.</p>
+                        <p class="dosage" data-translate="pestMancDosage">Dosage: 2-3 gm/liter water</p>
+                    </div>
+
+                    <div class="fertilizer-card pesticide">
+                        <div class="fertilizer-header">
+                            <div class="fertilizer-icon">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2972/2972496.png" alt="Glyphosate">
+                            </div>
+                            <div>
+                                <h3 data-translate="pestGlyph">Glyphosate</h3>
+                                <p class="nutrient" data-translate="pestGlyphType">Herbicide</p>
+                            </div>
+                        </div>
+                        <p class="description" data-translate="pestGlyphDesc">Non-selective weed control. Apply before crop emergence.</p>
+                        <p class="dosage" data-translate="pestGlyphDosage">Dosage: 2-3 liter/hectare</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Crop Advisory System. <span data-translate="allRights">All rights reserved.</span></p>
+            <div class="footer-links">
+                <a href="/smart-crop-system/help.html" data-translate="footerHelp">Help</a>
+                <a href="/smart-crop-system/contact.html" data-translate="footerContact">Contact</a>
+                <a href="/smart-crop-system/about.html" data-translate="footerAbout">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu'); 
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            
+            if (!navMenu.contains(event.target) && !mobileBtn.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Language selector functionality (placeholder)
+        document.getElementById('languageSelector').addEventListener('change', function() {
+            // This would typically trigger translation logic
+            console.log('Language changed to:', this.value);
+        });
+    </script>
+</body>
+</html>

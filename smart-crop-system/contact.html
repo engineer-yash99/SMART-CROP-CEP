@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Smart Crop Advisory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fff8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background: #388e3c;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+    .contact-form {
+      background: #fff;
+      border: 1px solid #c8e6c9;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .contact-form label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #c8e6c9;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    .contact-form button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background: #1b5e20;
+    }
+    .contact-info {
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .map {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .map img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #c8e6c9;
+    }
+    footer {
+      background: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us - Smart Crop Advisory System</h1>
+  </header>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="crops.html">Crops</a>
+    <a href="fertilizers.html">Fertilizers</a>
+    <a href="marketplace.html">Marketplace</a>
+    <a href="help.html">Help</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h2>Get in Touch</h2>
+    <p>If you have any questions, feedback, or need support, please fill out the form below or reach us through our contact information.</p>
+
+    <div class="contact-form">
+      <form onsubmit="return sendMessage()">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" required>
+
+        <label for="message">Your Message</label>
+        <textarea id="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <h2>Contact Information</h2>
+      <p>📍 Address: Smart Crop Advisory HQ, Pune, India</p>
+      <p>📞 Phone: +91-9876543210</p>
+      <p>📧 Email: support@smartcrop.com</p>
+      <p>⏰ Working Hours: Mon – Sat (9 AM – 6 PM)</p>
+    </div>
+
+    <div class="map">
+      <h2>Our Location</h2>
+      <img src="assets/map-placeholder.jpg" alt="Map Location">
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Smart Crop Advisory System | Contact Us</p>
+  </footer>
+
+  <script>
+    function sendMessage() {
+      alert("Thank you! Your message has been sent successfully.");
+      return false; // prevent actual form submission
+    }
+  </script>
+
+</body>
+</html>

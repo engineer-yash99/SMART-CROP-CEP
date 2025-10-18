@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Crop Advisory System</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fff8;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(to right, #2e7d32, #388e3c);
+            color: white;
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand img {
+            height: 40px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .nav-brand span {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .language-selector {
+            padding: 0.4rem;
+            border-radius: 4px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .logout {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 140px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Sensor grid */
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .sensor-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .sensor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sensor-icon {
+            margin-bottom: 1rem;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sensor-icon img {
+            max-height: 60px;
+            max-width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .sensor-card h3 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .sensor-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .sensor-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .sensor-status.optimal {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .sensor-status.good {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .sensor-status.warning {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2e7d32;
+            color: white;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .sensor-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #388e3c;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                gap: 0.5rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 0.8rem 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-brand span {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .sensor-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .sensor-card {
+                padding: 1.2rem;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sensor-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+
+            .sensor-card {
+                padding: 1rem;
+            }
+
+            .sensor-value {
+                font-size: 1.5rem;
+            }
+
+            .sensor-card h3 {
+                font-size: 1rem;
+            }
+
+            .nav-brand img {
+                height: 35px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                padding: 0 0.5rem;
+            }
+
+            .nav-brand span {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script type="module">
+//   const app = initializeApp(firebaseConfig);
+//   const analytics = getAnalytics(app);
+</script>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="/smart-crop-system/Logo_Cep.jpg" alt="Logo">
+                <span data-translate="systemName">Smart Crop Advisory</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="dashboard.html" class="active" data-translate="navDashboard">Dashboard</a></li>
+                <li><a href="crops.html" data-translate="navCrops">Crops</a></li>
+                <li><a href="fertilizers.html" data-translate="navFertilizers">Fertilizers</a></li>
+                <li><a href="marketplace.html" data-translate="navMarketplace">Marketplace</a></li>
+                <li>
+                    <select id="languageSelector" class="language-selector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </li>
+                <li><a href="index.html" class="logout" data-translate="navLogout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 data-translate="dashboardTitle">Sensor Dashboard</h1>
+            <p class="subtitle" data-translate="dashboardSubtitle">Real-time monitoring of your farm conditions</p>
+
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://miro.medium.com/v2/resize:fit:1024/1*p3aUZgRJ3DDFve90ZJ3U6g.jpeg"
+                            alt="Soil Moisture">
+                    </div>
+                    <h3 data-translate="soilMoisture">Soil Moisture</h3>
+                    <div class="sensor-value">65%</div>
+                    <p class="sensor-status optimal" data-translate="statusOptimal">Optimal</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://img.freepik.com/premium-photo/thermometer-measuring-temperature-nature-against-background-sky-summer-hot-weather_158518-16954.jpg"
+                            alt="Temperature">
+                    </div>
+                    <h3 data-translate="temperature">Temperature</h3>
+                    <div class="sensor-value">28°C</div>
+                    <p class="sensor-status good" data-translate="statusGood">Good</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://www.hengko.com/uploads/why-to-use-Industrial-Temperature-And-Humidity-Sensor.jpg"
+                            alt="Humidity">
+                    </div>
+                    <h3 data-translate="humidity">Humidity</h3>
+                    <div class="sensor-value">72%</div>
+                    <p class="sensor-status optimal" data-translate="statusOptimal">Optimal</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://m.media-amazon.com/images/I/71+V0hA0XqL._AC_SL1500_.jpg" alt="pH Level">
+                    </div>
+                    <h3 data-translate="phLevel">pH Level</h3>
+                    <div class="sensor-value">6.8</div>
+                    <p class="sensor-status optimal" data-translate="statusOptimal">Optimal</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://jxctiots.com/wp-content/uploads/2022/05/Soil-NPK-sensor.-e1698742983108.jpg"
+                            alt="Nitrogen">
+                    </div>
+                    <h3 data-translate="nitrogen">Nitrogen (N)</h3>
+                    <div class="sensor-value">45 mg/kg</div>
+                    <p class="sensor-status good" data-translate="statusGood">Good</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://d32zuqhgcrpxli.cloudfront.net/ew0KICAiYnVja2V0IjogImVlLWZpbGVzIiwNCiAgImtleSI6ICJmaWxlcy8xMTg2MzEvaW1hZ2VzLzExODYzMV8yXzIwMjEwODMxMDgwNjM2NTExOTczNi5KUEciLA0KICAiZWRpdHMiOiB7DQogICAgInJlc2l6ZSI6IHsNCiAgICAgICJmaXQiOiAiY29udGFpbiIsDQogICAgICAiYmFja2dyb3VuZCI6IHsNCiAgICAgICAgInIiOiAyNTUsDQogICAgICAgICJnIjogMjU1LA0KICAgICAgICAiYiI6IDI1NSwNCiAgICAgICAgImFscGhhIjogMQ0KICAgICAgfSwNCiAgICAgICJ3aWR0aCI6IDkwMA0KICAgIH0NCiAgfQ0KfQ=="
+                            alt="Phosphorus">
+                    </div>
+                    <h3 data-translate="phosphorus">Phosphorus (P)</h3>
+                    <div class="sensor-value">38 mg/kg</div>
+                    <p class="sensor-status optimal" data-translate="statusOptimal">Optimal</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://i5.walmartimages.com/seo/4In1-Soil-Tester-Nutrient-Meter-Temp-Nitrogen-Phosphorus-Potassium-Sensor_eae780c3-16a0-4e86-b3ab-76f6264b6abd.f0d1d497b58d2901d6cb6a1ab0c76273.jpeg"
+                            alt="Potassium">
+                    </div>
+                    <h3 data-translate="potassium">Potassium (K)</h3>
+                    <div class="sensor-value">52 mg/kg</div>
+                    <p class="sensor-status optimal" data-translate="statusOptimal">Optimal</p>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon">
+                        <img src="https://thumbs.dreamstime.com/b/field-crops-integrated-rain-sensor-irrigation-system-automatically-adjusting-water-output-based-natural-rainfall-320392808.jpg"
+                            alt="Rainfall">
+                    </div>
+                    <h3 data-translate="rainfall">Rainfall</h3>
+                    <div class="sensor-value">12 mm</div>
+                    <p class="sensor-status good" data-translate="statusGood">Good</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Crop Advisory System. <span data-translate="allRights">All rights reserved.</span></p>
+            <div class="footer-links">
+                <a href="/smart-crop-system/help.html" data-translate="footerHelp">Help</a>
+                <a href="/smart-crop-system/contact.html" data-translate="footerContact">Contact</a>
+                <a href="/smart-crop-system/about.html" data-translate="footerAbout">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const navMenu = document.getElementById('navMenu');
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+
+            if (!navMenu.contains(event.target) && !mobileBtn.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function () {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Language selector functionality (placeholder)
+        document.getElementById('languageSelector').addEventListener('change', function () {
+            // This would typically trigger translation logic
+            console.log('Language changed to:', this.value);
+        });
+        
+    </script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
